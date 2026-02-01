@@ -1,0 +1,96 @@
+
+:root {
+    --primary-color: #007bff;
+    --success-color: #28a745;
+    --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    --transition-speed: 0.4s;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.btn {
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+#api-content {
+    padding: 1rem 0;
+    text-align: center;
+}
+
+h1, h3 {
+    text-align: center;
+}
+
+p, .lead {
+    text-align: center;
+}
+
+#api-content .card {
+    border: none;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#api-content .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.loading-fade {
+    opacity: 0.6;
+    pointer-events: none;
+    transition: opacity var(--transition-speed) ease;
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h3 {
+        font-size: 1.3rem;
+    }
+    
+    .btn-lg {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    #api-content .row {
+        margin: 0 -0.5rem;
+    }
+    
+    #api-content .col-md-6,
+    #api-content .col-lg-4 {
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .container {
+        padding: 1rem;
+    }
+}
