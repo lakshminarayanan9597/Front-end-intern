@@ -1,96 +1,77 @@
-
-:root {
-    --primary-color: #007bff;
-    --success-color: #28a745;
-    --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    --transition-speed: 0.4s;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
     min-height: 100vh;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
 }
 
-.btn {
-    transition: all 0.2s ease;
+.calculator {
+    width: 340px;
+    padding: 20px;
+    background: #1e293b;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-}
-
-.btn:active {
-    transform: translateY(0);
-}
-
-#api-content {
-    padding: 1rem 0;
-    text-align: center;
-}
-
-h1, h3 {
-    text-align: center;
-}
-
-p, .lead {
-    text-align: center;
-}
-
-#api-content .card {
+#display {
+    width: 100%;
+    height: 80px;
+    margin-bottom: 20px;
+    padding: 15px;
     border: none;
-    box-shadow: var(--card-shadow);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 12px;
+    background: #0f172a;
+    color: white;
+    text-align: right;
+    font-size: 32px;
+    outline: none;
 }
 
-#api-content .card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
 }
 
-.loading-fade {
-    opacity: 0.6;
-    pointer-events: none;
-    transition: opacity var(--transition-speed) ease;
+button {
+    height: 60px;
+    border: none;
+    border-radius: 12px;
+    background: #334155;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.spinner-border {
-    width: 3rem;
-    height: 3rem;
+button:hover {
+    transform: scale(1.05);
 }
 
-@media (max-width: 768px) {
-    h1 {
-        font-size: 2rem;
-    }
-    
-    h3 {
-        font-size: 1.3rem;
-    }
-    
-    .btn-lg {
-        width: 100%;
-        margin-bottom: 0.5rem;
-    }
-    
-    #api-content .row {
-        margin: 0 -0.5rem;
-    }
-    
-    #api-content .col-md-6,
-    #api-content .col-lg-4 {
-        padding: 0.5rem;
-    }
+button:active {
+    transform: scale(0.95);
 }
 
-@media (max-width: 600px) {
-    h1 {
-        font-size: 1.5rem;
-    }
-    
-    .container {
-        padding: 1rem;
-    }
+.operator {
+    background: #f59e0b;
+}
+
+.clear {
+    background: #ef4444;
+}
+
+.equals {
+    background: #22c55e;
+}
+
+.zero {
+    grid-column: span 2;
 }
